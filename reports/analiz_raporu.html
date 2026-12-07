@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metasploit Yapılandırma Tutarlılık Analizi</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --border:#334155; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; color: #f8fafc; }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi .label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .val { font-size: 1.8rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .bar-row { display:grid; grid-template-columns: 280px 1fr 42px; align-items:center; gap:12px; margin:8px 0; font-size:0.9rem; }
+    .bar-track { background:#0f172a; border-radius:999px; height:12px; overflow:hidden; }
+    .bar-fill { background: linear-gradient(90deg, #0284c7, #38bdf8); height:100%; }
+    .bar-val { text-align:right; font-weight:600; }
+    .filters { display:flex; gap:8px; margin: 20px 0 14px; flex-wrap:wrap; }
+    .filters button { background:#1e293b; color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .filters button.active { background:#0284c7; border-color:#38bdf8; }
+    .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+    .card-head h3 { margin:0 0 4px; font-size:1.08rem; }
+    .meta { color:var(--muted); font-size:0.86rem; margin-top:2px; }
+    .score-box { text-align:right; min-width:120px; }
+    .score { font-size:1.45rem; font-weight:700; margin-top:4px; }
+    .score span { font-size:0.85rem; color:var(--muted); }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.75rem; font-weight:700; }
+    .badge-ok { background:#15803d; color:#f0fdf4; }
+    .badge-crit { background:#b91c1c; color:#fef2f2; }
+    .badge-warn { background:#b45309; color:#fffbeb; }
+    .sev { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.74rem; font-weight:700; color:#fff; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:8px; }
+    th, td { border-top:1px solid var(--border); padding:9px 8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    code { background:#0f172a; padding:2px 5px; border-radius:4px; font-size:0.84em; color:#7dd3fc; }
+    .ok-msg { color:#4ade80; margin:6px 0 0; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Metasploit Yapılandırma Hataları ve Tutarlılık Analizi</h1>
+      <div class="sub">Çevrimdışı Statik Analiz Raporu &bull; Oluşturulma: 2026-12-07 21:07:41</div>
+    </header>
+
+    <div class="grid">
+      <div class="kpi"><div class="label">Toplam Kayıt</div><div class="val">20</div></div>
+      <div class="kpi"><div class="label">Tutarlı Kayıt</div><div class="val" style="color:#4ade80">4</div></div>
+      <div class="kpi"><div class="label">Hatalı / Uyarılı</div><div class="val" style="color:#f87171">16</div></div>
+      <div class="kpi"><div class="label">Toplam Bulgu</div><div class="val" style="color:#fbbf24">35</div></div>
+      <div class="kpi"><div class="label">Ortalama Puan</div><div class="val">69.0/100</div></div>
+    </div>
+
+    <section class="card">
+      <h2 style="margin-top:0; font-size:1.15rem;">Test Sonuçlarına Etki Kategorileri</h2>
+      
+            <div class="bar-row">
+              <div class="bar-label">Test Çalıştırma Hatası (Fail)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <div class="bar-val">11</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Yanlış Negatif Riski (False Negative)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+              <div class="bar-val">10</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Sonuç Güvenilirliği ve Performans Kaybı</div>
+              <div class="bar-track"><div class="bar-fill" style="width:54%"></div></div>
+              <div class="bar-val">6</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Hedef Sistem Kararsızlığı / Çökme</div>
+              <div class="bar-track"><div class="bar-fill" style="width:36%"></div></div>
+              <div class="bar-val">4</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Kapsam ve Yetki İhlali Riski</div>
+              <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+              <div class="bar-val">2</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Kayıt ve Raporlama Bütünlüğü</div>
+              <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+              <div class="bar-val">2</div>
+            </div>
+            
+    </section>
+
+    <div class="filters">
+      <button class="active" onclick="filterCards('ALL', this)">Tümü (20)</button>
+      <button onclick="filterCards('KRITIK_HATALI', this)">Kritik Hatalı</button>
+      <button onclick="filterCards('UYARILI', this)">Uyarılı</button>
+      <button onclick="filterCards('TUTARLI', this)">Tutarlı</button>
+    </div>
+
+    
+            <section class="card record-card" data-status="TUTARLI">
+              <div class="card-head">
+                <div>
+                  <h3><code>RC-01_HTTP_SCANNER_VALID</code> — Örnek Rehber Yapılandırması 01: Geçerli HTTP Başlık Tarayıcısı (Auxiliary)</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/http_version</code> | Kaynak: <code>resource_script</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-ok">TUTARLI</span>
+                  <div class="score">100<span>/100</span></div>
+                </div>
+              </div>
+              <p class="ok-msg">Tüm çevrimdışı tutarlılık kontrollerinden geçti.</p>
+            </section>
+            
+            <section class="card record-card" data-status="TUTARLI">
+              <div class="card-head">
+                <div>
+                  <h3><code>RC-02_SMB_AUDIT_VALID</code> — Örnek Rehber Yapılandırması 02: Geçerli SMB Sürüm Denetimi</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/smb/smb_version</code> | Kaynak: <code>resource_script</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-ok">TUTARLI</span>
+                  <div class="score">100<span>/100</span></div>
+                </div>
+              </div>
+              <p class="ok-msg">Tüm çevrimdışı tutarlılık kontrollerinden geçti.</p>
+            </section>
+            
+            <section class="card record-card" data-status="TUTARLI">
+              <div class="card-head">
+                <div>
+                  <h3><code>REF-003</code> — Rehber Örneği - Tutarlı Linux Laboratuvar Yapılandırması</h3>
+                  <div class="meta">Modül: <code>exploit/linux/http/sample_lab_service</code> | Kaynak: <code>guide_example</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-ok">TUTARLI</span>
+                  <div class="score">100<span>/100</span></div>
+                </div>
+              </div>
+              <p class="ok-msg">Tüm çevrimdışı tutarlılık kontrollerinden geçti.</p>
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>RC-FAULTY_BATCH</code> — Sentetik Hatalı Kaynak Betiği (Resource Script) - Çoklu Yapılandırma Hataları</h3>
+                  <div class="meta">Modül: <code>exploit/unix/webapp/sample_cms_rce</code> | Kaynak: <code>resource_script</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">0<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R03</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RPORT</code></td>
+                      <td><code>70000</code></td>
+                      <td>Soket bağlantısı veya dinleyici oluşturulamaz; test çalışma zamanında hata verir.</td>
+                      <td>RPORT için 1 ile 65535 arasında geçerli bir tamsayı port numarası girin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R05</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>LHOST=192.168.56.10 -&gt; RHOSTS=203.0.113.45</code></td>
+                      <td>Dış ağdaki hedef özel LHOST adresine yönlenemez; oturum zaman aşımına uğrar (Yanlış Negatif).</td>
+                      <td>Hedefle aynı yönlendirilebilir ağdaki bir IP kullanın veya ReverseListenerBindAddress yapılandırın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R06B</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>LPORT</code></td>
+                      <td><code>443</code></td>
+                      <td>Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.</td>
+                      <td>Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R08A</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>windows/x64/meterpreter/reverse_tcp (Hedef: linux)</code></td>
+                      <td>Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.</td>
+                      <td>Hedef işletim sistemine uygun bir &#x27;linux/...&#x27; payload seçin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R10</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RHOSTS</code></td>
+                      <td><code>203.0.113.45</code></td>
+                      <td>Yetkisiz sistemlere tarama/test trafiği gönderilmesi riski; hukuki/etik ihlal ve test verisinin kirlenmesi.</td>
+                      <td>RHOSTS değerini yalnızca yetkilendirilmiş laboratuvar alt ağlarıyla sınırlandırın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R11A</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>THREADS</code></td>
+                      <td><code>-4</code></td>
+                      <td>Tarayıcı iş parçacığı havuzu başlatılamaz veya tarama kararsız davranır.</td>
+                      <td>THREADS için 1 ile 64 arasında (önerilen: 4-16) bir değer belirleyin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R12</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>TARGETURI</code></td>
+                      <td><code>login.php</code></td>
+                      <td>Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).</td>
+                      <td>TARGETURI değerini &#x27;/login.php&#x27; şeklinde düzeltin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R14</code></td>
+                      <td><span class="sev" style="background:#2563eb">DUSUK</span></td>
+                      <td><code>WORKSPACE</code></td>
+                      <td><code>default</code></td>
+                      <td>Farklı test oturumlarına ait host/servis bulguları birbirine karışır; raporlama bütünlüğü zedelenir.</td>
+                      <td>Her proje/test kapsamı için ayrı bir çalışma alanı oluşturun (`workspace -a lab_proje`).</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SCR-FAULTY_SHOW_OPTIONS_01</code> — Rehber/Ekran Çıktısı: faulty_show_options_01.txt</h3>
+                  <div class="meta">Modül: <code>exploit/windows/smb/ms17_010_eternalblue</code> | Kaynak: <code>show_options_screen</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">40<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R04B</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>127.0.0.1</code></td>
+                      <td>Yanlış Negatif (False Negative): Hedef zafiyetli olsa dahi oturum geri dönmez ve zafiyet yokmuş gibi görünür.</td>
+                      <td>LHOST değerini hedef alt ağdan erişilebilen test makinesi IP&#x27;si ile değiştirin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R08A</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>linux/x86/meterpreter/reverse_tcp (Hedef: windows)</code></td>
+                      <td>Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.</td>
+                      <td>Hedef işletim sistemine uygun bir &#x27;windows/...&#x27; payload seçin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SCR-FAULTY_SHOW_OPTIONS_02</code> — Rehber/Ekran Çıktısı: faulty_show_options_02.txt</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/dir_scanner</code> | Kaynak: <code>show_options_screen</code></div>
+                  
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">12<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R06B</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>LPORT</code></td>
+                      <td><code>80</code></td>
+                      <td>Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.</td>
+                      <td>Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R07A</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>SSL</code></td>
+                      <td><code>SSL=false, RPORT=443</code></td>
+                      <td>Sunucuya şifresiz HTTP isteği gider; sunucu bağlantıyı reddeder ve Yanlış Negatif oluşur.</td>
+                      <td>RPORT=443 için `set SSL true` yapılandırmasını etkinleştirin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R11B</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>THREADS</code></td>
+                      <td><code>256</code></td>
+                      <td>Ağ tıkanıklığı, paket kaybı, hedef serviste yavaşlama ve IDS/IPS engellemesi nedeniyle eksik/tutarsız sonuçlar.</td>
+                      <td>Güvenilir ve tekrarlanabilir sonuçlar için THREADS değerini 8-32 aralığına düşürün.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R11C</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>ConnectTimeout</code></td>
+                      <td><code>0</code></td>
+                      <td>Bağlantılar anında zaman aşımına uğrar; açık portlar kapalı görünür (Yanlış Negatif).</td>
+                      <td>ConnectTimeout değerini ağ gecikmesine uygun şekilde 5-15 saniye aralığında ayarlayın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R12</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>TARGETURI</code></td>
+                      <td><code>admin/panel</code></td>
+                      <td>Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).</td>
+                      <td>TARGETURI değerini &#x27;/admin/panel&#x27; şeklinde düzeltin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R13</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>windows/x64/meterpreter/reverse_tcp</code></td>
+                      <td>Payload tamamen yoksayılır; yapılandırma şablonunda kopyala-yapıştır hatası veya yanlış modül seçimi olduğunu gösterir.</td>
+                      <td>Auxiliary modüllerde PAYLOAD/LHOST/LPORT ayarlarını temizleyin (`unset PAYLOAD`).</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="TUTARLI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-001</code> — Sağlıklı HTTPS Tarama Yapılandırması (Referans)</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/ssl_version</code> | Kaynak: <code>synthetic_baseline</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> PASS - Servis başarıyla doğrulandı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-ok">TUTARLI</span>
+                  <div class="score">100<span>/100</span></div>
+                </div>
+              </div>
+              <p class="ok-msg">Tüm çevrimdışı tutarlılık kontrollerinden geçti.</p>
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-002</code> — Eksik Zorunlu RHOSTS Parametresi</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/ssh/ssh_version</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - Modül başlatılamadı (OptionValidateError)</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">70<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R01B</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RHOSTS</code></td>
+                      <td><code>&lt;tanımsız&gt;</code></td>
+                      <td>Modül OptionValidateError hatası ile durur; test hiç başlatılamaz.</td>
+                      <td>Yetkili test kapsamı içinde geçerli bir RHOSTS IP veya CIDR değeri atayın.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-003</code> — Geçersiz IP ve CIDR Biçimi</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/portscan/tcp</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - Hedef çözümlenemedi, 0 host tarandı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">70<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R02</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RHOSTS</code></td>
+                      <td><code>192.168.56.300/33</code></td>
+                      <td>Hedef çözümlenemez; tarama 0 hedefle tamamlanır veya sözdizimi hatasıyla sonlanır.</td>
+                      <td>IPv4/IPv6 adresini (örn. 192.168.56.10) veya geçerli CIDR maskesini (/0-/32) düzeltin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-004</code> — LHOST Loopback (127.0.0.1) Hatası</h3>
+                  <div class="meta">Modül: <code>exploit/linux/http/sample_web_vuln</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FALSE_NEGATIVE - Zafiyet tetiklendi ancak ters bağlantı kurulamadığı için raporlanmadı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">70<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R04B</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>127.0.0.1</code></td>
+                      <td>Yanlış Negatif (False Negative): Hedef zafiyetli olsa dahi oturum geri dönmez ve zafiyet yokmuş gibi görünür.</td>
+                      <td>LHOST değerini hedef alt ağdan erişilebilen test makinesi IP&#x27;si ile değiştirin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-005</code> — SSL ve Port (443 üzerinde SSL=false) Tutarsızlığı</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/http_login</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FALSE_NEGATIVE - HTTPS sunucusuna düz HTTP gönderildi, yanıt alınamadı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">80<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R07A</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>SSL</code></td>
+                      <td><code>SSL=false, RPORT=443</code></td>
+                      <td>Sunucuya şifresiz HTTP isteği gider; sunucu bağlantıyı reddeder ve Yanlış Negatif oluşur.</td>
+                      <td>RPORT=443 için `set SSL true` yapılandırmasını etkinleştirin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-006</code> — SSL=true ile Düz HTTP Portu (80) Tutarsızlığı</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/title</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - TLS el sıkışması (handshake) başarısız</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">80<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R07B</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>SSL</code></td>
+                      <td><code>SSL=true, RPORT=80</code></td>
+                      <td>TLS el sıkışması (handshake) başarısız olur; hedef servis erişilemez görünür.</td>
+                      <td>Hedef 80 portunda TLS sunmuyorsa `set SSL false` yapın.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-007</code> — Payload Platform ve Mimari Tutarsızlığı (Linux hedefe Windows x86 payload)</h3>
+                  <div class="meta">Modül: <code>exploit/linux/misc/sample_daemon</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> CRASH / FAIL - Hedef servis beklenmedik şekilde çöktü, oturum açılmadı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">50<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R08A</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>windows/x86/meterpreter/reverse_tcp (Hedef: linux)</code></td>
+                      <td>Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.</td>
+                      <td>Hedef işletim sistemine uygun bir &#x27;linux/...&#x27; payload seçin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R08B</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>windows/x86/meterpreter/reverse_tcp (Hedef mimari: x64)</code></td>
+                      <td>Mimari uyumsuzluğu nedeniyle oturum başlatılamaz veya hedef süreç çökebilir.</td>
+                      <td>Hedef mimariyle eşleşen &#x27;x64&#x27; tabanlı bir payload seçin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-008</code> — Kapsam Dışı Hedef IP (Yetkisiz Genel IP) ve NAT Tutarsızlığı</h3>
+                  <div class="meta">Modül: <code>exploit/multi/http/sample_api</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> SCOPE_VIOLATION - Yetkisiz dış hedefe istek riski ve NAT nedeniyle erişilemeyen LHOST</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">50<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R05</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>LHOST=192.168.56.5 -&gt; RHOSTS=198.51.100.77</code></td>
+                      <td>Dış ağdaki hedef özel LHOST adresine yönlenemez; oturum zaman aşımına uğrar (Yanlış Negatif).</td>
+                      <td>Hedefle aynı yönlendirilebilir ağdaki bir IP kullanın veya ReverseListenerBindAddress yapılandırın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R10</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RHOSTS</code></td>
+                      <td><code>198.51.100.77</code></td>
+                      <td>Yetkisiz sistemlere tarama/test trafiği gönderilmesi riski; hukuki/etik ihlal ve test verisinin kirlenmesi.</td>
+                      <td>RHOSTS değerini yalnızca yetkilendirilmiş laboratuvar alt ağlarıyla sınırlandırın.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="UYARILI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-009</code> — Aşırı THREADS (200) ve Hatalı Zaman Aşımı (ConnectTimeout=300)</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/http/files_dir</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> UNRELIABLE - Paket kaybı ve IDS engellemesi nedeniyle eksik sonuç</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-warn">UYARILI</span>
+                  <div class="score">83<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R11B</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>THREADS</code></td>
+                      <td><code>200</code></td>
+                      <td>Ağ tıkanıklığı, paket kaybı, hedef serviste yavaşlama ve IDS/IPS engellemesi nedeniyle eksik/tutarsız sonuçlar.</td>
+                      <td>Güvenilir ve tekrarlanabilir sonuçlar için THREADS değerini 8-32 aralığına düşürün.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R11D</code></td>
+                      <td><span class="sev" style="background:#2563eb">DUSUK</span></td>
+                      <td><code>ConnectTimeout</code></td>
+                      <td><code>300</code></td>
+                      <td>Yanıt vermeyen hedeflerde test süresi aşırı uzar ve otomasyon akışları tıkanır.</td>
+                      <td>ConnectTimeout değerini 5-30 saniye aralığına indirin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-010</code> — Port Aralığı Dışı RPORT ve Ayrıcalıklı LPORT Çakışması</h3>
+                  <div class="meta">Modül: <code>exploit/windows/http/sample_iis</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - Geçersiz hedef portu ve yerel port çakışması</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">58<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R03</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>RPORT</code></td>
+                      <td><code>65540</code></td>
+                      <td>Soket bağlantısı veya dinleyici oluşturulamaz; test çalışma zamanında hata verir.</td>
+                      <td>RPORT için 1 ile 65535 arasında geçerli bir tamsayı port numarası girin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R06B</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>LPORT</code></td>
+                      <td><code>22</code></td>
+                      <td>Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.</td>
+                      <td>Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="UYARILI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-011</code> — Bind Payload ile Gereksiz LHOST ve Eksik TARGETURI Ön Eğik Çizgisi</h3>
+                  <div class="meta">Modül: <code>exploit/linux/http/sample_portal</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FALSE_NEGATIVE - HTTP 404 nedeniyle hedef yol bulunamadı; LHOST parametresi etkisiz kaldı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-warn">UYARILI</span>
+                  <div class="score">83<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R09</code></td>
+                      <td><span class="sev" style="background:#2563eb">DUSUK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>PAYLOAD=linux/x64/shell/bind_tcp, LHOST=10.10.15.2</code></td>
+                      <td>Parametre yoksayılır; operatörün bağlantı yönünü yanlış anladığına işaret eder ve hata ayıklamayı zorlaştırır.</td>
+                      <td>Bind payload kullanıyorsanız LHOST&#x27;u kaldırın (`unset LHOST`) veya reverse payload seçin.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R12</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>TARGETURI</code></td>
+                      <td><code>portal/index.php</code></td>
+                      <td>Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).</td>
+                      <td>TARGETURI değerini &#x27;/portal/index.php&#x27; şeklinde düzeltin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-012</code> — Reverse Payload Seçili Ancak LHOST Eksik ve Varsayılan Workspace</h3>
+                  <div class="meta">Modül: <code>exploit/windows/smb/sample_smb_lab</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - Dinleyici IP eksik; bulgular default workspace içine karıştı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">65<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R01C</code></td>
+                      <td><span class="sev" style="background:#dc2626">KRITIK</span></td>
+                      <td><code>LHOST</code></td>
+                      <td><code>&lt;tanımsız&gt;</code></td>
+                      <td>Dinleyici (handler) başlatılamaz veya hedef geri bağlantı kuramaz; test başarısız olur.</td>
+                      <td>Hedefin erişebileceği test makinesi arayüz IP adresini LHOST olarak tanımlayın.</td>
+                    </tr>
+                    
+                    <tr>
+                      <td><code>MSF-R14</code></td>
+                      <td><span class="sev" style="background:#2563eb">DUSUK</span></td>
+                      <td><code>WORKSPACE</code></td>
+                      <td><code>default</code></td>
+                      <td>Farklı test oturumlarına ait host/servis bulguları birbirine karışır; raporlama bütünlüğü zedelenir.</td>
+                      <td>Her proje/test kapsamı için ayrı bir çalışma alanı oluşturun (`workspace -a lab_proje`).</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="UYARILI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-013</code> — Auxiliary Modüle Payload Atanması</h3>
+                  <div class="meta">Modül: <code>auxiliary/scanner/ftp/ftp_version</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> WARNING - Payload yoksayıldı, test senaryosu beklendiği gibi çalışmadı</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-warn">UYARILI</span>
+                  <div class="score">88<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R13</code></td>
+                      <td><span class="sev" style="background:#d97706">ORTA</span></td>
+                      <td><code>PAYLOAD</code></td>
+                      <td><code>linux/x64/meterpreter/reverse_tcp</code></td>
+                      <td>Payload tamamen yoksayılır; yapılandırma şablonunda kopyala-yapıştır hatası veya yanlış modül seçimi olduğunu gösterir.</td>
+                      <td>Auxiliary modüllerde PAYLOAD/LHOST/LPORT ayarlarını temizleyin (`unset PAYLOAD`).</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+            <section class="card record-card" data-status="KRITIK_HATALI">
+              <div class="card-head">
+                <div>
+                  <h3><code>SYN-014</code> — LPORT ve RPORT Aynı Değerde (Yerel Test Çakışması)</h3>
+                  <div class="meta">Modül: <code>exploit/linux/http/sample_local_lab</code> | Kaynak: <code>synthetic_faulty</code></div>
+                  <div class="meta"><strong>Simüle Test Sonucu:</strong> FAIL - Aynı makinede LPORT=RPORT soket bağlama hatası</div>
+                </div>
+                <div class="score-box">
+                  <span class="badge badge-crit">KRITIK_HATALI</span>
+                  <div class="score">80<span>/100</span></div>
+                </div>
+              </div>
+              
+            <table>
+              <thead>
+                <tr>
+                  <th>Kural</th><th>Önem</th><th>Parametre</th><th>Değer</th><th>Test Sonucuna Etki</th><th>Düzeltme Önerisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                    <tr>
+                      <td><code>MSF-R06A</code></td>
+                      <td><span class="sev" style="background:#ea580c">YUKSEK</span></td>
+                      <td><code>LPORT</code></td>
+                      <td><code>8080</code></td>
+                      <td>Dinleyici soketi &#x27;Address already in use&#x27; hatası verir ve oturum yakalanamaz.</td>
+                      <td>LPORT için hedef servisten farklı boş bir yüksek port (örn. 4444 veya 5555) seçin.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            </section>
+            
+  </div>
+  <script>
+    function filterCards(status, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.record-card').forEach(card => {
+        card.style.display = (status === 'ALL' || card.dataset.status === status) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

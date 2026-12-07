@@ -1,0 +1,19 @@
+msf6 auxiliary(scanner/http/dir_scanner) > show options
+
+Module options (auxiliary/scanner/http/dir_scanner):
+
+   Name            Current Setting  Required  Description
+   ----            ---------------  --------  -----------
+   RHOSTS          10.10.20.55      yes       The target host(s)
+   RPORT           443              yes       The target port (TCP)
+   SSL             false            no        Negotiate SSL/TLS for outgoing connections
+   TARGETURI       admin/panel      yes       The base path to scan
+   THREADS         256              yes       The number of concurrent threads
+   ConnectTimeout  0                yes       Maximum number of seconds to establish a TCP connection
+
+Payload options (windows/x64/meterpreter/reverse_tcp):
+
+   Name   Current Setting  Required  Description
+   ----   ---------------  --------  -----------
+   LHOST  10.10.20.5       yes       The listen address
+   LPORT  80               yes       The listen port

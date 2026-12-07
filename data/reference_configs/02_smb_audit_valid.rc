@@ -1,0 +1,8 @@
+# Örnek Rehber Yapılandırması 02: Geçerli SMB Sürüm Denetimi
+workspace lab_internal_smb
+use auxiliary/scanner/smb/smb_version
+set RHOSTS 10.10.20.0/24
+set RPORT 445
+set THREADS 16
+set ConnectTimeout 5
+run

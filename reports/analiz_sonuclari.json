@@ -1,0 +1,687 @@
+{
+  "total_records": 20,
+  "consistent_records": 4,
+  "inconsistent_records": 16,
+  "average_score": 68.95,
+  "total_findings": 35,
+  "severity_counts": {
+    "KRITIK": 12,
+    "YUKSEK": 9,
+    "ORTA": 10,
+    "DUSUK": 4
+  },
+  "rule_counts": {
+    "MSF-R06B - Ayrıcalıklı / Yaygın Servis Portunun LPORT Olarak Seçilmesi": 3,
+    "MSF-R08A - Payload – Hedef İşletim Sistemi Tutarsızlığı": 3,
+    "MSF-R12 - Hatalı TARGETURI Ön Eğik Çizgi Biçimi": 3,
+    "MSF-R03 - Port Aralığı İhlali": 2,
+    "MSF-R05 - Ağ / NAT Yönlendirme Tutarsızlığı": 2,
+    "MSF-R10 - Yetkili Test Kapsamı Dışı Hedef (Out-of-Scope)": 2,
+    "MSF-R14 - Varsayılan (default) Workspace Kullanımı": 2,
+    "MSF-R04B - Erişilemez LHOST (Loopback/0.0.0.0)": 2,
+    "MSF-R07A - HTTPS Portunda SSL Devre Dışı": 2,
+    "MSF-R11B - Aşırı Yüksek THREADS Yapılandırması": 2,
+    "MSF-R13 - Auxiliary Modüle Payload Atanması": 2,
+    "MSF-R11A - Geçersiz THREADS Değeri": 1,
+    "MSF-R11C - Geçersiz ConnectTimeout Değeri": 1,
+    "MSF-R01B - Eksik Zorunlu RHOSTS Parametresi": 1,
+    "MSF-R02 - Geçersiz RHOSTS Biçimi": 1,
+    "MSF-R07B - Düz HTTP Portunda SSL Etkin": 1,
+    "MSF-R08B - Payload – Hedef Mimari Tutarsızlığı": 1,
+    "MSF-R11D - Aşırı Uzun ConnectTimeout Değeri": 1,
+    "MSF-R09 - Bind Payload İle Gereksiz LHOST Kullanımı": 1,
+    "MSF-R01C - Reverse Payload İçin Eksik LHOST": 1,
+    "MSF-R06A - Aynı Makinede LPORT ve RPORT Çakışması": 1
+  },
+  "impact_counts": {
+    "Test Çalıştırma Hatası (Fail)": 11,
+    "Yanlış Negatif Riski (False Negative)": 10,
+    "Sonuç Güvenilirliği ve Performans Kaybı": 6,
+    "Hedef Sistem Kararsızlığı / Çökme": 4,
+    "Kapsam ve Yetki İhlali Riski": 2,
+    "Kayıt ve Raporlama Bütünlüğü": 2
+  },
+  "results": [
+    {
+      "record_id": "RC-01_HTTP_SCANNER_VALID",
+      "title": "Örnek Rehber Yapılandırması 01: Geçerli HTTP Başlık Tarayıcısı (Auxiliary)",
+      "module": "auxiliary/scanner/http/http_version",
+      "source": "resource_script",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\reference_configs\\01_http_scanner_valid.rc",
+      "simulated_test_outcome": null,
+      "consistency_score": 100,
+      "status": "TUTARLI",
+      "finding_count": 0,
+      "findings": []
+    },
+    {
+      "record_id": "RC-02_SMB_AUDIT_VALID",
+      "title": "Örnek Rehber Yapılandırması 02: Geçerli SMB Sürüm Denetimi",
+      "module": "auxiliary/scanner/smb/smb_version",
+      "source": "resource_script",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\reference_configs\\02_smb_audit_valid.rc",
+      "simulated_test_outcome": null,
+      "consistency_score": 100,
+      "status": "TUTARLI",
+      "finding_count": 0,
+      "findings": []
+    },
+    {
+      "record_id": "REF-003",
+      "title": "Rehber Örneği - Tutarlı Linux Laboratuvar Yapılandırması",
+      "module": "exploit/linux/http/sample_lab_service",
+      "source": "guide_example",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\reference_configs\\03_reverse_tcp_lab_valid.json",
+      "simulated_test_outcome": null,
+      "consistency_score": 100,
+      "status": "TUTARLI",
+      "finding_count": 0,
+      "findings": []
+    },
+    {
+      "record_id": "RC-FAULTY_BATCH",
+      "title": "Sentetik Hatalı Kaynak Betiği (Resource Script) - Çoklu Yapılandırma Hataları",
+      "module": "exploit/unix/webapp/sample_cms_rce",
+      "source": "resource_script",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\faulty_batch.rc",
+      "simulated_test_outcome": null,
+      "consistency_score": 0,
+      "status": "KRITIK_HATALI",
+      "finding_count": 8,
+      "findings": [
+        {
+          "rule_id": "MSF-R03",
+          "rule_name": "Port Aralığı İhlali",
+          "severity": "KRITIK",
+          "parameter": "RPORT",
+          "observed_value": "70000",
+          "message": "RPORT değeri ('70000') geçerli TCP/UDP port aralığının (1-65535) dışında.",
+          "test_impact": "Soket bağlantısı veya dinleyici oluşturulamaz; test çalışma zamanında hata verir.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "RPORT için 1 ile 65535 arasında geçerli bir tamsayı port numarası girin."
+        },
+        {
+          "rule_id": "MSF-R05",
+          "rule_name": "Ağ / NAT Yönlendirme Tutarsızlığı",
+          "severity": "YUKSEK",
+          "parameter": "LHOST",
+          "observed_value": "LHOST=192.168.56.10 -> RHOSTS=203.0.113.45",
+          "message": "Özel ağ (RFC1918) LHOST adresi, dış/genel RHOSTS hedefi ile NAT yapılandırması olmadan eşleştirilmiş.",
+          "test_impact": "Dış ağdaki hedef özel LHOST adresine yönlenemez; oturum zaman aşımına uğrar (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "Hedefle aynı yönlendirilebilir ağdaki bir IP kullanın veya ReverseListenerBindAddress yapılandırın."
+        },
+        {
+          "rule_id": "MSF-R06B",
+          "rule_name": "Ayrıcalıklı / Yaygın Servis Portunun LPORT Olarak Seçilmesi",
+          "severity": "ORTA",
+          "parameter": "LPORT",
+          "observed_value": "443",
+          "message": "LPORT=443 yaygın bir sistem servis portudur (SSH/HTTP/HTTPS vb.).",
+          "test_impact": "Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın."
+        },
+        {
+          "rule_id": "MSF-R08A",
+          "rule_name": "Payload – Hedef İşletim Sistemi Tutarsızlığı",
+          "severity": "KRITIK",
+          "parameter": "PAYLOAD",
+          "observed_value": "windows/x64/meterpreter/reverse_tcp (Hedef: linux)",
+          "message": "Hedef/modül işletim sistemi 'linux' iken 'windows' tabanlı payload seçilmiş.",
+          "test_impact": "Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.",
+          "impact_category": "Hedef Sistem Kararsızlığı / Çökme",
+          "recommendation": "Hedef işletim sistemine uygun bir 'linux/...' payload seçin."
+        },
+        {
+          "rule_id": "MSF-R10",
+          "rule_name": "Yetkili Test Kapsamı Dışı Hedef (Out-of-Scope)",
+          "severity": "KRITIK",
+          "parameter": "RHOSTS",
+          "observed_value": "203.0.113.45",
+          "message": "Hedef '203.0.113.45', izin verilen test kapsamı (10.10.0.0/16, 192.168.56.0/24) dışında.",
+          "test_impact": "Yetkisiz sistemlere tarama/test trafiği gönderilmesi riski; hukuki/etik ihlal ve test verisinin kirlenmesi.",
+          "impact_category": "Kapsam ve Yetki İhlali Riski",
+          "recommendation": "RHOSTS değerini yalnızca yetkilendirilmiş laboratuvar alt ağlarıyla sınırlandırın."
+        },
+        {
+          "rule_id": "MSF-R11A",
+          "rule_name": "Geçersiz THREADS Değeri",
+          "severity": "YUKSEK",
+          "parameter": "THREADS",
+          "observed_value": "-4",
+          "message": "THREADS değeri ('-4') pozitif bir tamsayı olmalıdır.",
+          "test_impact": "Tarayıcı iş parçacığı havuzu başlatılamaz veya tarama kararsız davranır.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "THREADS için 1 ile 64 arasında (önerilen: 4-16) bir değer belirleyin."
+        },
+        {
+          "rule_id": "MSF-R12",
+          "rule_name": "Hatalı TARGETURI Ön Eğik Çizgi Biçimi",
+          "severity": "ORTA",
+          "parameter": "TARGETURI",
+          "observed_value": "login.php",
+          "message": "TARGETURI ('login.php') '/' karakteri ile başlamıyor.",
+          "test_impact": "Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "TARGETURI değerini '/login.php' şeklinde düzeltin."
+        },
+        {
+          "rule_id": "MSF-R14",
+          "rule_name": "Varsayılan (default) Workspace Kullanımı",
+          "severity": "DUSUK",
+          "parameter": "WORKSPACE",
+          "observed_value": "default",
+          "message": "Test kayıtları izole bir çalışma alanı yerine 'default' workspace içinde tutuluyor.",
+          "test_impact": "Farklı test oturumlarına ait host/servis bulguları birbirine karışır; raporlama bütünlüğü zedelenir.",
+          "impact_category": "Kayıt ve Raporlama Bütünlüğü",
+          "recommendation": "Her proje/test kapsamı için ayrı bir çalışma alanı oluşturun (`workspace -a lab_proje`)."
+        }
+      ]
+    },
+    {
+      "record_id": "SCR-FAULTY_SHOW_OPTIONS_01",
+      "title": "Rehber/Ekran Çıktısı: faulty_show_options_01.txt",
+      "module": "exploit/windows/smb/ms17_010_eternalblue",
+      "source": "show_options_screen",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\faulty_show_options_01.txt",
+      "simulated_test_outcome": null,
+      "consistency_score": 40,
+      "status": "KRITIK_HATALI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R04B",
+          "rule_name": "Erişilemez LHOST (Loopback/0.0.0.0)",
+          "severity": "KRITIK",
+          "parameter": "LHOST",
+          "observed_value": "127.0.0.1",
+          "message": "Uzak hedef (192.168.56.110) için LHOST='127.0.0.1' kullanılmış; hedef bu adrese geri dönemez.",
+          "test_impact": "Yanlış Negatif (False Negative): Hedef zafiyetli olsa dahi oturum geri dönmez ve zafiyet yokmuş gibi görünür.",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "LHOST değerini hedef alt ağdan erişilebilen test makinesi IP'si ile değiştirin."
+        },
+        {
+          "rule_id": "MSF-R08A",
+          "rule_name": "Payload – Hedef İşletim Sistemi Tutarsızlığı",
+          "severity": "KRITIK",
+          "parameter": "PAYLOAD",
+          "observed_value": "linux/x86/meterpreter/reverse_tcp (Hedef: windows)",
+          "message": "Hedef/modül işletim sistemi 'windows' iken 'linux' tabanlı payload seçilmiş.",
+          "test_impact": "Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.",
+          "impact_category": "Hedef Sistem Kararsızlığı / Çökme",
+          "recommendation": "Hedef işletim sistemine uygun bir 'windows/...' payload seçin."
+        }
+      ]
+    },
+    {
+      "record_id": "SCR-FAULTY_SHOW_OPTIONS_02",
+      "title": "Rehber/Ekran Çıktısı: faulty_show_options_02.txt",
+      "module": "auxiliary/scanner/http/dir_scanner",
+      "source": "show_options_screen",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\faulty_show_options_02.txt",
+      "simulated_test_outcome": null,
+      "consistency_score": 12,
+      "status": "KRITIK_HATALI",
+      "finding_count": 6,
+      "findings": [
+        {
+          "rule_id": "MSF-R06B",
+          "rule_name": "Ayrıcalıklı / Yaygın Servis Portunun LPORT Olarak Seçilmesi",
+          "severity": "ORTA",
+          "parameter": "LPORT",
+          "observed_value": "80",
+          "message": "LPORT=80 yaygın bir sistem servis portudur (SSH/HTTP/HTTPS vb.).",
+          "test_impact": "Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın."
+        },
+        {
+          "rule_id": "MSF-R07A",
+          "rule_name": "HTTPS Portunda SSL Devre Dışı",
+          "severity": "YUKSEK",
+          "parameter": "SSL",
+          "observed_value": "SSL=false, RPORT=443",
+          "message": "Standart HTTPS portu (443) kullanılırken SSL=false ayarlanmış.",
+          "test_impact": "Sunucuya şifresiz HTTP isteği gider; sunucu bağlantıyı reddeder ve Yanlış Negatif oluşur.",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "RPORT=443 için `set SSL true` yapılandırmasını etkinleştirin."
+        },
+        {
+          "rule_id": "MSF-R11B",
+          "rule_name": "Aşırı Yüksek THREADS Yapılandırması",
+          "severity": "ORTA",
+          "parameter": "THREADS",
+          "observed_value": "256",
+          "message": "THREADS=256 değeri güvenli eşik (64) üzerinde.",
+          "test_impact": "Ağ tıkanıklığı, paket kaybı, hedef serviste yavaşlama ve IDS/IPS engellemesi nedeniyle eksik/tutarsız sonuçlar.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "Güvenilir ve tekrarlanabilir sonuçlar için THREADS değerini 8-32 aralığına düşürün."
+        },
+        {
+          "rule_id": "MSF-R11C",
+          "rule_name": "Geçersiz ConnectTimeout Değeri",
+          "severity": "YUKSEK",
+          "parameter": "ConnectTimeout",
+          "observed_value": "0",
+          "message": "ConnectTimeout ('0') sıfır veya negatif olamaz.",
+          "test_impact": "Bağlantılar anında zaman aşımına uğrar; açık portlar kapalı görünür (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "ConnectTimeout değerini ağ gecikmesine uygun şekilde 5-15 saniye aralığında ayarlayın."
+        },
+        {
+          "rule_id": "MSF-R12",
+          "rule_name": "Hatalı TARGETURI Ön Eğik Çizgi Biçimi",
+          "severity": "ORTA",
+          "parameter": "TARGETURI",
+          "observed_value": "admin/panel",
+          "message": "TARGETURI ('admin/panel') '/' karakteri ile başlamıyor.",
+          "test_impact": "Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "TARGETURI değerini '/admin/panel' şeklinde düzeltin."
+        },
+        {
+          "rule_id": "MSF-R13",
+          "rule_name": "Auxiliary Modüle Payload Atanması",
+          "severity": "ORTA",
+          "parameter": "PAYLOAD",
+          "observed_value": "windows/x64/meterpreter/reverse_tcp",
+          "message": "'auxiliary/scanner/http/dir_scanner' bir auxiliary (tarama/yardımcı) modülüdür; PAYLOAD ('windows/x64/meterpreter/reverse_tcp') kullanmaz.",
+          "test_impact": "Payload tamamen yoksayılır; yapılandırma şablonunda kopyala-yapıştır hatası veya yanlış modül seçimi olduğunu gösterir.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "Auxiliary modüllerde PAYLOAD/LHOST/LPORT ayarlarını temizleyin (`unset PAYLOAD`)."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-001",
+      "title": "Sağlıklı HTTPS Tarama Yapılandırması (Referans)",
+      "module": "auxiliary/scanner/http/ssl_version",
+      "source": "synthetic_baseline",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "PASS - Servis başarıyla doğrulandı",
+      "consistency_score": 100,
+      "status": "TUTARLI",
+      "finding_count": 0,
+      "findings": []
+    },
+    {
+      "record_id": "SYN-002",
+      "title": "Eksik Zorunlu RHOSTS Parametresi",
+      "module": "auxiliary/scanner/ssh/ssh_version",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - Modül başlatılamadı (OptionValidateError)",
+      "consistency_score": 70,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R01B",
+          "rule_name": "Eksik Zorunlu RHOSTS Parametresi",
+          "severity": "KRITIK",
+          "parameter": "RHOSTS",
+          "observed_value": "<tanımsız>",
+          "message": "Hedef adresini belirten zorunlu RHOSTS parametresi eksik.",
+          "test_impact": "Modül OptionValidateError hatası ile durur; test hiç başlatılamaz.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Yetkili test kapsamı içinde geçerli bir RHOSTS IP veya CIDR değeri atayın."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-003",
+      "title": "Geçersiz IP ve CIDR Biçimi",
+      "module": "auxiliary/scanner/portscan/tcp",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - Hedef çözümlenemedi, 0 host tarandı",
+      "consistency_score": 70,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R02",
+          "rule_name": "Geçersiz RHOSTS Biçimi",
+          "severity": "KRITIK",
+          "parameter": "RHOSTS",
+          "observed_value": "192.168.56.300/33",
+          "message": "RHOSTS değeri ('192.168.56.300/33') geçerli bir IP, CIDR alt ağı veya alan adı değil.",
+          "test_impact": "Hedef çözümlenemez; tarama 0 hedefle tamamlanır veya sözdizimi hatasıyla sonlanır.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "IPv4/IPv6 adresini (örn. 192.168.56.10) veya geçerli CIDR maskesini (/0-/32) düzeltin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-004",
+      "title": "LHOST Loopback (127.0.0.1) Hatası",
+      "module": "exploit/linux/http/sample_web_vuln",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FALSE_NEGATIVE - Zafiyet tetiklendi ancak ters bağlantı kurulamadığı için raporlanmadı",
+      "consistency_score": 70,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R04B",
+          "rule_name": "Erişilemez LHOST (Loopback/0.0.0.0)",
+          "severity": "KRITIK",
+          "parameter": "LHOST",
+          "observed_value": "127.0.0.1",
+          "message": "Uzak hedef (192.168.56.120) için LHOST='127.0.0.1' kullanılmış; hedef bu adrese geri dönemez.",
+          "test_impact": "Yanlış Negatif (False Negative): Hedef zafiyetli olsa dahi oturum geri dönmez ve zafiyet yokmuş gibi görünür.",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "LHOST değerini hedef alt ağdan erişilebilen test makinesi IP'si ile değiştirin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-005",
+      "title": "SSL ve Port (443 üzerinde SSL=false) Tutarsızlığı",
+      "module": "auxiliary/scanner/http/http_login",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FALSE_NEGATIVE - HTTPS sunucusuna düz HTTP gönderildi, yanıt alınamadı",
+      "consistency_score": 80,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R07A",
+          "rule_name": "HTTPS Portunda SSL Devre Dışı",
+          "severity": "YUKSEK",
+          "parameter": "SSL",
+          "observed_value": "SSL=false, RPORT=443",
+          "message": "Standart HTTPS portu (443) kullanılırken SSL=false ayarlanmış.",
+          "test_impact": "Sunucuya şifresiz HTTP isteği gider; sunucu bağlantıyı reddeder ve Yanlış Negatif oluşur.",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "RPORT=443 için `set SSL true` yapılandırmasını etkinleştirin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-006",
+      "title": "SSL=true ile Düz HTTP Portu (80) Tutarsızlığı",
+      "module": "auxiliary/scanner/http/title",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - TLS el sıkışması (handshake) başarısız",
+      "consistency_score": 80,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R07B",
+          "rule_name": "Düz HTTP Portunda SSL Etkin",
+          "severity": "YUKSEK",
+          "parameter": "SSL",
+          "observed_value": "SSL=true, RPORT=80",
+          "message": "Standart düz HTTP portu (80) üzerinde SSL=true etkinleştirilmiş.",
+          "test_impact": "TLS el sıkışması (handshake) başarısız olur; hedef servis erişilemez görünür.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Hedef 80 portunda TLS sunmuyorsa `set SSL false` yapın."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-007",
+      "title": "Payload Platform ve Mimari Tutarsızlığı (Linux hedefe Windows x86 payload)",
+      "module": "exploit/linux/misc/sample_daemon",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "CRASH / FAIL - Hedef servis beklenmedik şekilde çöktü, oturum açılmadı",
+      "consistency_score": 50,
+      "status": "KRITIK_HATALI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R08A",
+          "rule_name": "Payload – Hedef İşletim Sistemi Tutarsızlığı",
+          "severity": "KRITIK",
+          "parameter": "PAYLOAD",
+          "observed_value": "windows/x86/meterpreter/reverse_tcp (Hedef: linux)",
+          "message": "Hedef/modül işletim sistemi 'linux' iken 'windows' tabanlı payload seçilmiş.",
+          "test_impact": "Payload hedef sistemde yürütülemez; bellek bozulması veya hedef servisin çökmesi (DoS) riski doğar.",
+          "impact_category": "Hedef Sistem Kararsızlığı / Çökme",
+          "recommendation": "Hedef işletim sistemine uygun bir 'linux/...' payload seçin."
+        },
+        {
+          "rule_id": "MSF-R08B",
+          "rule_name": "Payload – Hedef Mimari Tutarsızlığı",
+          "severity": "YUKSEK",
+          "parameter": "PAYLOAD",
+          "observed_value": "windows/x86/meterpreter/reverse_tcp (Hedef mimari: x64)",
+          "message": "Hedef mimari 'x64' iken payload mimarisi 'x86' olarak yapılandırılmış.",
+          "test_impact": "Mimari uyumsuzluğu nedeniyle oturum başlatılamaz veya hedef süreç çökebilir.",
+          "impact_category": "Hedef Sistem Kararsızlığı / Çökme",
+          "recommendation": "Hedef mimariyle eşleşen 'x64' tabanlı bir payload seçin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-008",
+      "title": "Kapsam Dışı Hedef IP (Yetkisiz Genel IP) ve NAT Tutarsızlığı",
+      "module": "exploit/multi/http/sample_api",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "SCOPE_VIOLATION - Yetkisiz dış hedefe istek riski ve NAT nedeniyle erişilemeyen LHOST",
+      "consistency_score": 50,
+      "status": "KRITIK_HATALI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R05",
+          "rule_name": "Ağ / NAT Yönlendirme Tutarsızlığı",
+          "severity": "YUKSEK",
+          "parameter": "LHOST",
+          "observed_value": "LHOST=192.168.56.5 -> RHOSTS=198.51.100.77",
+          "message": "Özel ağ (RFC1918) LHOST adresi, dış/genel RHOSTS hedefi ile NAT yapılandırması olmadan eşleştirilmiş.",
+          "test_impact": "Dış ağdaki hedef özel LHOST adresine yönlenemez; oturum zaman aşımına uğrar (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "Hedefle aynı yönlendirilebilir ağdaki bir IP kullanın veya ReverseListenerBindAddress yapılandırın."
+        },
+        {
+          "rule_id": "MSF-R10",
+          "rule_name": "Yetkili Test Kapsamı Dışı Hedef (Out-of-Scope)",
+          "severity": "KRITIK",
+          "parameter": "RHOSTS",
+          "observed_value": "198.51.100.77",
+          "message": "Hedef '198.51.100.77', izin verilen test kapsamı (10.10.0.0/16, 192.168.56.0/24) dışında.",
+          "test_impact": "Yetkisiz sistemlere tarama/test trafiği gönderilmesi riski; hukuki/etik ihlal ve test verisinin kirlenmesi.",
+          "impact_category": "Kapsam ve Yetki İhlali Riski",
+          "recommendation": "RHOSTS değerini yalnızca yetkilendirilmiş laboratuvar alt ağlarıyla sınırlandırın."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-009",
+      "title": "Aşırı THREADS (200) ve Hatalı Zaman Aşımı (ConnectTimeout=300)",
+      "module": "auxiliary/scanner/http/files_dir",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "UNRELIABLE - Paket kaybı ve IDS engellemesi nedeniyle eksik sonuç",
+      "consistency_score": 83,
+      "status": "UYARILI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R11B",
+          "rule_name": "Aşırı Yüksek THREADS Yapılandırması",
+          "severity": "ORTA",
+          "parameter": "THREADS",
+          "observed_value": "200",
+          "message": "THREADS=200 değeri güvenli eşik (64) üzerinde.",
+          "test_impact": "Ağ tıkanıklığı, paket kaybı, hedef serviste yavaşlama ve IDS/IPS engellemesi nedeniyle eksik/tutarsız sonuçlar.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "Güvenilir ve tekrarlanabilir sonuçlar için THREADS değerini 8-32 aralığına düşürün."
+        },
+        {
+          "rule_id": "MSF-R11D",
+          "rule_name": "Aşırı Uzun ConnectTimeout Değeri",
+          "severity": "DUSUK",
+          "parameter": "ConnectTimeout",
+          "observed_value": "300",
+          "message": "ConnectTimeout=300 saniye gereğinden fazla uzun.",
+          "test_impact": "Yanıt vermeyen hedeflerde test süresi aşırı uzar ve otomasyon akışları tıkanır.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "ConnectTimeout değerini 5-30 saniye aralığına indirin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-010",
+      "title": "Port Aralığı Dışı RPORT ve Ayrıcalıklı LPORT Çakışması",
+      "module": "exploit/windows/http/sample_iis",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - Geçersiz hedef portu ve yerel port çakışması",
+      "consistency_score": 58,
+      "status": "KRITIK_HATALI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R03",
+          "rule_name": "Port Aralığı İhlali",
+          "severity": "KRITIK",
+          "parameter": "RPORT",
+          "observed_value": "65540",
+          "message": "RPORT değeri ('65540') geçerli TCP/UDP port aralığının (1-65535) dışında.",
+          "test_impact": "Soket bağlantısı veya dinleyici oluşturulamaz; test çalışma zamanında hata verir.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "RPORT için 1 ile 65535 arasında geçerli bir tamsayı port numarası girin."
+        },
+        {
+          "rule_id": "MSF-R06B",
+          "rule_name": "Ayrıcalıklı / Yaygın Servis Portunun LPORT Olarak Seçilmesi",
+          "severity": "ORTA",
+          "parameter": "LPORT",
+          "observed_value": "22",
+          "message": "LPORT=22 yaygın bir sistem servis portudur (SSH/HTTP/HTTPS vb.).",
+          "test_impact": "Yetkisiz kullanıcıda port bağlama hatası veya yerel servislerle çakışma yaşanabilir.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Özel bir çıkış filtresi testi gerekmiyorsa 1024-65535 aralığında boş bir port kullanın."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-011",
+      "title": "Bind Payload ile Gereksiz LHOST ve Eksik TARGETURI Ön Eğik Çizgisi",
+      "module": "exploit/linux/http/sample_portal",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FALSE_NEGATIVE - HTTP 404 nedeniyle hedef yol bulunamadı; LHOST parametresi etkisiz kaldı",
+      "consistency_score": 83,
+      "status": "UYARILI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R09",
+          "rule_name": "Bind Payload İle Gereksiz LHOST Kullanımı",
+          "severity": "DUSUK",
+          "parameter": "LHOST",
+          "observed_value": "PAYLOAD=linux/x64/shell/bind_tcp, LHOST=10.10.15.2",
+          "message": "Bind türü payload seçilmiş ancak yalnızca reverse bağlantılarda kullanılan LHOST tanımlanmış.",
+          "test_impact": "Parametre yoksayılır; operatörün bağlantı yönünü yanlış anladığına işaret eder ve hata ayıklamayı zorlaştırır.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "Bind payload kullanıyorsanız LHOST'u kaldırın (`unset LHOST`) veya reverse payload seçin."
+        },
+        {
+          "rule_id": "MSF-R12",
+          "rule_name": "Hatalı TARGETURI Ön Eğik Çizgi Biçimi",
+          "severity": "ORTA",
+          "parameter": "TARGETURI",
+          "observed_value": "portal/index.php",
+          "message": "TARGETURI ('portal/index.php') '/' karakteri ile başlamıyor.",
+          "test_impact": "Bozuk HTTP istek satırı veya 404 yanıtı üretilir; hedef uygulama yolu taranamaz (Yanlış Negatif).",
+          "impact_category": "Yanlış Negatif Riski (False Negative)",
+          "recommendation": "TARGETURI değerini '/portal/index.php' şeklinde düzeltin."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-012",
+      "title": "Reverse Payload Seçili Ancak LHOST Eksik ve Varsayılan Workspace",
+      "module": "exploit/windows/smb/sample_smb_lab",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - Dinleyici IP eksik; bulgular default workspace içine karıştı",
+      "consistency_score": 65,
+      "status": "KRITIK_HATALI",
+      "finding_count": 2,
+      "findings": [
+        {
+          "rule_id": "MSF-R01C",
+          "rule_name": "Reverse Payload İçin Eksik LHOST",
+          "severity": "KRITIK",
+          "parameter": "LHOST",
+          "observed_value": "<tanımsız>",
+          "message": "Reverse payload (windows/x64/meterpreter/reverse_tcp) seçili olmasına rağmen LHOST belirtilmemiş.",
+          "test_impact": "Dinleyici (handler) başlatılamaz veya hedef geri bağlantı kuramaz; test başarısız olur.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "Hedefin erişebileceği test makinesi arayüz IP adresini LHOST olarak tanımlayın."
+        },
+        {
+          "rule_id": "MSF-R14",
+          "rule_name": "Varsayılan (default) Workspace Kullanımı",
+          "severity": "DUSUK",
+          "parameter": "WORKSPACE",
+          "observed_value": "default",
+          "message": "Test kayıtları izole bir çalışma alanı yerine 'default' workspace içinde tutuluyor.",
+          "test_impact": "Farklı test oturumlarına ait host/servis bulguları birbirine karışır; raporlama bütünlüğü zedelenir.",
+          "impact_category": "Kayıt ve Raporlama Bütünlüğü",
+          "recommendation": "Her proje/test kapsamı için ayrı bir çalışma alanı oluşturun (`workspace -a lab_proje`)."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-013",
+      "title": "Auxiliary Modüle Payload Atanması",
+      "module": "auxiliary/scanner/ftp/ftp_version",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "WARNING - Payload yoksayıldı, test senaryosu beklendiği gibi çalışmadı",
+      "consistency_score": 88,
+      "status": "UYARILI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R13",
+          "rule_name": "Auxiliary Modüle Payload Atanması",
+          "severity": "ORTA",
+          "parameter": "PAYLOAD",
+          "observed_value": "linux/x64/meterpreter/reverse_tcp",
+          "message": "'auxiliary/scanner/ftp/ftp_version' bir auxiliary (tarama/yardımcı) modülüdür; PAYLOAD ('linux/x64/meterpreter/reverse_tcp') kullanmaz.",
+          "test_impact": "Payload tamamen yoksayılır; yapılandırma şablonunda kopyala-yapıştır hatası veya yanlış modül seçimi olduğunu gösterir.",
+          "impact_category": "Sonuç Güvenilirliği ve Performans Kaybı",
+          "recommendation": "Auxiliary modüllerde PAYLOAD/LHOST/LPORT ayarlarını temizleyin (`unset PAYLOAD`)."
+        }
+      ]
+    },
+    {
+      "record_id": "SYN-014",
+      "title": "LPORT ve RPORT Aynı Değerde (Yerel Test Çakışması)",
+      "module": "exploit/linux/http/sample_local_lab",
+      "source": "synthetic_faulty",
+      "source_file": "C:\\Users\\kapus\\.gemini\\antigravity\\scratch\\metasploit-config-analyzer\\data\\synthetic_faulty_records\\synthetic_dataset.json",
+      "simulated_test_outcome": "FAIL - Aynı makinede LPORT=RPORT soket bağlama hatası",
+      "consistency_score": 80,
+      "status": "KRITIK_HATALI",
+      "finding_count": 1,
+      "findings": [
+        {
+          "rule_id": "MSF-R06A",
+          "rule_name": "Aynı Makinede LPORT ve RPORT Çakışması",
+          "severity": "YUKSEK",
+          "parameter": "LPORT",
+          "observed_value": "8080",
+          "message": "LHOST ve RHOSTS aynı (192.168.56.10) iken LPORT ve RPORT aynı portta (8080) çakışıyor.",
+          "test_impact": "Dinleyici soketi 'Address already in use' hatası verir ve oturum yakalanamaz.",
+          "impact_category": "Test Çalıştırma Hatası (Fail)",
+          "recommendation": "LPORT için hedef servisten farklı boş bir yüksek port (örn. 4444 veya 5555) seçin."
+        }
+      ]
+    }
+  ]
+}

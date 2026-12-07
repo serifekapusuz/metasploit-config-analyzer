@@ -1,0 +1,249 @@
+{
+  "dataset_name": "Metasploit Çevrimdışı Sentetik Yapılandırma Veri Seti",
+  "version": "1.0.0",
+  "authorized_scope": ["10.10.0.0/16", "192.168.56.0/24"],
+  "records": [
+    {
+      "record_id": "SYN-001",
+      "title": "Sağlıklı HTTPS Tarama Yapılandırması (Referans)",
+      "source": "synthetic_baseline",
+      "module": "auxiliary/scanner/http/ssl_version",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "PASS - Servis başarıyla doğrulandı",
+      "options": {
+        "RHOSTS": "10.10.10.25",
+        "RPORT": "443",
+        "SSL": "true",
+        "TARGETURI": "/",
+        "THREADS": "8",
+        "ConnectTimeout": "10",
+        "WORKSPACE": "lab_baseline"
+      }
+    },
+    {
+      "record_id": "SYN-002",
+      "title": "Eksik Zorunlu RHOSTS Parametresi",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/ssh/ssh_version",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - Modül başlatılamadı (OptionValidateError)",
+      "options": {
+        "RPORT": "22",
+        "THREADS": "4",
+        "WORKSPACE": "lab_ssh"
+      }
+    },
+    {
+      "record_id": "SYN-003",
+      "title": "Geçersiz IP ve CIDR Biçimi",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/portscan/tcp",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - Hedef çözümlenemedi, 0 host tarandı",
+      "options": {
+        "RHOSTS": "192.168.56.300/33",
+        "RPORT": "80",
+        "THREADS": "10",
+        "WORKSPACE": "lab_scan"
+      }
+    },
+    {
+      "record_id": "SYN-004",
+      "title": "LHOST Loopback (127.0.0.1) Hatası",
+      "source": "synthetic_faulty",
+      "module": "exploit/linux/http/sample_web_vuln",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FALSE_NEGATIVE - Zafiyet tetiklendi ancak ters bağlantı kurulamadığı için raporlanmadı",
+      "options": {
+        "RHOSTS": "192.168.56.120",
+        "RPORT": "80",
+        "SSL": "false",
+        "TARGETURI": "/upload",
+        "PAYLOAD": "linux/x64/meterpreter/reverse_tcp",
+        "LHOST": "127.0.0.1",
+        "LPORT": "4444",
+        "WORKSPACE": "lab_web"
+      }
+    },
+    {
+      "record_id": "SYN-005",
+      "title": "SSL ve Port (443 üzerinde SSL=false) Tutarsızlığı",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/http/http_login",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FALSE_NEGATIVE - HTTPS sunucusuna düz HTTP gönderildi, yanıt alınamadı",
+      "options": {
+        "RHOSTS": "10.10.20.14",
+        "RPORT": "443",
+        "SSL": "false",
+        "TARGETURI": "/login",
+        "THREADS": "4",
+        "WORKSPACE": "lab_web_auth"
+      }
+    },
+    {
+      "record_id": "SYN-006",
+      "title": "SSL=true ile Düz HTTP Portu (80) Tutarsızlığı",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/http/title",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - TLS el sıkışması (handshake) başarısız",
+      "options": {
+        "RHOSTS": "10.10.20.15",
+        "RPORT": "80",
+        "SSL": "true",
+        "TARGETURI": "/",
+        "THREADS": "4",
+        "WORKSPACE": "lab_web_title"
+      }
+    },
+    {
+      "record_id": "SYN-007",
+      "title": "Payload Platform ve Mimari Tutarsızlığı (Linux hedefe Windows x86 payload)",
+      "source": "synthetic_faulty",
+      "module": "exploit/linux/misc/sample_daemon",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "CRASH / FAIL - Hedef servis beklenmedik şekilde çöktü, oturum açılmadı",
+      "options": {
+        "RHOSTS": "192.168.56.130",
+        "RPORT": "9000",
+        "PAYLOAD": "windows/x86/meterpreter/reverse_tcp",
+        "LHOST": "192.168.56.1",
+        "LPORT": "5555",
+        "WORKSPACE": "lab_daemon"
+      }
+    },
+    {
+      "record_id": "SYN-008",
+      "title": "Kapsam Dışı Hedef IP (Yetkisiz Genel IP) ve NAT Tutarsızlığı",
+      "source": "synthetic_faulty",
+      "module": "exploit/multi/http/sample_api",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "SCOPE_VIOLATION - Yetkisiz dış hedefe istek riski ve NAT nedeniyle erişilemeyen LHOST",
+      "options": {
+        "RHOSTS": "198.51.100.77",
+        "RPORT": "443",
+        "SSL": "true",
+        "TARGETURI": "/api",
+        "PAYLOAD": "linux/x64/shell_reverse_tcp",
+        "LHOST": "192.168.56.5",
+        "LPORT": "4444",
+        "WORKSPACE": "lab_external_err"
+      }
+    },
+    {
+      "record_id": "SYN-009",
+      "title": "Aşırı THREADS (200) ve Hatalı Zaman Aşımı (ConnectTimeout=300)",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/http/files_dir",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "UNRELIABLE - Paket kaybı ve IDS engellemesi nedeniyle eksik sonuç",
+      "options": {
+        "RHOSTS": "10.10.30.0/24",
+        "RPORT": "8080",
+        "SSL": "false",
+        "TARGETURI": "/app",
+        "THREADS": "200",
+        "ConnectTimeout": "300",
+        "WORKSPACE": "lab_perf"
+      }
+    },
+    {
+      "record_id": "SYN-010",
+      "title": "Port Aralığı Dışı RPORT ve Ayrıcalıklı LPORT Çakışması",
+      "source": "synthetic_faulty",
+      "module": "exploit/windows/http/sample_iis",
+      "target_os": "windows",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - Geçersiz hedef portu ve yerel port çakışması",
+      "options": {
+        "RHOSTS": "10.10.10.50",
+        "RPORT": "65540",
+        "PAYLOAD": "windows/x64/meterpreter/reverse_tcp",
+        "LHOST": "10.10.10.1",
+        "LPORT": "22",
+        "WORKSPACE": "lab_win"
+      }
+    },
+    {
+      "record_id": "SYN-011",
+      "title": "Bind Payload ile Gereksiz LHOST ve Eksik TARGETURI Ön Eğik Çizgisi",
+      "source": "synthetic_faulty",
+      "module": "exploit/linux/http/sample_portal",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FALSE_NEGATIVE - HTTP 404 nedeniyle hedef yol bulunamadı; LHOST parametresi etkisiz kaldı",
+      "options": {
+        "RHOSTS": "10.10.15.8",
+        "RPORT": "80",
+        "SSL": "false",
+        "TARGETURI": "portal/index.php",
+        "PAYLOAD": "linux/x64/shell/bind_tcp",
+        "LHOST": "10.10.15.2",
+        "LPORT": "4444",
+        "WORKSPACE": "lab_portal"
+      }
+    },
+    {
+      "record_id": "SYN-012",
+      "title": "Reverse Payload Seçili Ancak LHOST Eksik ve Varsayılan Workspace",
+      "source": "synthetic_faulty",
+      "module": "exploit/windows/smb/sample_smb_lab",
+      "target_os": "windows",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - Dinleyici IP eksik; bulgular default workspace içine karıştı",
+      "options": {
+        "RHOSTS": "192.168.56.140",
+        "RPORT": "445",
+        "PAYLOAD": "windows/x64/meterpreter/reverse_tcp",
+        "LPORT": "4444",
+        "WORKSPACE": "default"
+      }
+    },
+    {
+      "record_id": "SYN-013",
+      "title": "Auxiliary Modüle Payload Atanması",
+      "source": "synthetic_faulty",
+      "module": "auxiliary/scanner/ftp/ftp_version",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "WARNING - Payload yoksayıldı, test senaryosu beklendiği gibi çalışmadı",
+      "options": {
+        "RHOSTS": "10.10.40.12",
+        "RPORT": "21",
+        "PAYLOAD": "linux/x64/meterpreter/reverse_tcp",
+        "LHOST": "10.10.40.1",
+        "LPORT": "4444",
+        "WORKSPACE": "lab_ftp"
+      }
+    },
+    {
+      "record_id": "SYN-014",
+      "title": "LPORT ve RPORT Aynı Değerde (Yerel Test Çakışması)",
+      "source": "synthetic_faulty",
+      "module": "exploit/linux/http/sample_local_lab",
+      "target_os": "linux",
+      "target_arch": "x64",
+      "simulated_test_outcome": "FAIL - Aynı makinede LPORT=RPORT soket bağlama hatası",
+      "options": {
+        "RHOSTS": "192.168.56.10",
+        "RPORT": "8080",
+        "SSL": "false",
+        "TARGETURI": "/test",
+        "PAYLOAD": "linux/x64/meterpreter/reverse_tcp",
+        "LHOST": "192.168.56.10",
+        "LPORT": "8080",
+        "WORKSPACE": "lab_local_conflict"
+      }
+    }
+  ]
+}
